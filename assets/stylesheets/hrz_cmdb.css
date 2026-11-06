@@ -106,15 +106,18 @@
 }
 
 .node-icon.icon-folder::before {
-  content: "📁";
+  /* U+1F4C1 FILE FOLDER, escaped so rendering doesn't depend on the response charset */
+  content: "\01F4C1";
 }
 
 .node-icon.icon-page::before {
-  content: "📄";
+  /* U+1F4C4 PAGE FACING UP, escaped so rendering doesn't depend on the response charset */
+  content: "\01F4C4";
 }
 
 .node-icon.icon-add::before {
-  content: "➕";
+  /* U+2795 HEAVY PLUS SIGN, escaped so rendering doesn't depend on the response charset */
+  content: "\002795";
 }
 
 .node-text {
@@ -153,6 +156,76 @@
 .location-form,
 .hierarchy-form {
   max-width: 800px;
+}
+
+.ci-detail-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.ci-detail-main {
+  flex: 2;
+  min-width: 0;
+}
+
+.ci-detail-sidebar {
+  flex: 0 0 360px;
+  min-width: 260px;
+}
+
+.ci-history-table-wrap {
+  max-height: 420px;
+  overflow: auto;
+}
+
+.ci-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+table.list.ci-history-table th,
+table.list.ci-history-table td {
+  padding: 4px 6px;
+  border: 1px solid #d7d7d7;
+  text-align: left;
+  vertical-align: top;
+  font-size: 12px;
+  /* Column widths include the padding, otherwise the padding of every column is taken from
+     the last (changes) column, which then gets far too narrow in the sidebar. */
+  box-sizing: border-box;
+  /* Redmine's own "table.list th/td" rules center the cells and keep headers on one line;
+     in the narrow sidebar the texts then ran into the neighbouring columns. The table.list
+     prefix of these selectors outranks those rules: wrap instead, breaking long words
+     (e.g. logins or e-mail addresses) if unavoidable. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+table.list.ci-history-table thead th {
+  background: #f0f0f0;
+  font-weight: bold;
+}
+
+table.list.ci-history-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+table.list.ci-history-table td.empty {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+/* Column widths: date with the author below it, action, the remaining space goes to the
+   changes column. Three columns instead of four, so that names and words are not broken. */
+table.list.ci-history-table th:nth-child(1) { width: 33%; }
+table.list.ci-history-table th:nth-child(2) { width: 25%; }
+
+.ci-history-author {
+  display: block;
+  margin-top: 2px;
 }
 
 .form-group {
@@ -247,7 +320,8 @@
 }
 
 .form-group .url-open-icon::before {
-  content: "🔗";
+  /* U+1F517 LINK SYMBOL, escaped so rendering doesn't depend on the response charset */
+  content: "\01F517";
   font-size: 16px;
 }
 
@@ -502,7 +576,7 @@ input[type="submit"] {
   text-align: left;
 }
 
-.ci-class, .ci-location, .ci-status {
+.ci-class, .ci-location, .ci-status, .ci-holder {
   text-align: left;
 }
 

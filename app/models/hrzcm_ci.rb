@@ -23,6 +23,8 @@ class HrzcmCi < ActiveRecord::Base
   belongs_to :ci_class, class_name: 'HrzcmCiClass', foreign_key: 'j_ci_class_id', optional: true
   belongs_to :location, class_name: 'HrzcmLocation', foreign_key: 'j_location_id', optional: true
   belongs_to :lifecycle_status, class_name: 'HrzcmLifecycleStatus', foreign_key: 'j_status_id', optional: true
+  # Redmine user the CI is currently handed out to. Optional, most CIs (servers, switches) have no holder.
+  belongs_to :assigned_user, class_name: 'User', foreign_key: 'j_assigned_user_id', optional: true
   belongs_to :creator, class_name: 'User', foreign_key: 'created_by', optional: true
   belongs_to :updater, class_name: 'User', foreign_key: 'updated_by', optional: true
 
@@ -31,6 +33,7 @@ class HrzcmCi < ActiveRecord::Base
 
   has_many :ci_ext_mappings, class_name: 'HrzcmCiExt', foreign_key: 'j_ci_id', dependent: :destroy
   has_many :ext_systems, through: :ci_ext_mappings, source: :ext_sys, class_name: 'HrzcmExtSys'
+  has_many :history_entries, class_name: 'HrzcmCiHistory', foreign_key: 'j_ci_id', dependent: :destroy
 
   # Validations
   validates :j_ci_class_id, presence: true
@@ -46,10 +49,13 @@ class HrzcmCi < ActiveRecord::Base
   scope :ordered_by_abbr, -> { order(:b_name_abbr) }
   scope :for_location, ->(location_id) { where(j_location_id: location_id) }
   scope :for_ci_class, ->(ci_class_id) { where(j_ci_class_id: ci_class_id) }
+  scope :for_assigned_user, ->(user_id) { where(j_assigned_user_id: user_id) }
 
   # Callbacks
   before_create :set_creator
   before_save :set_updater
+  after_create :record_creation_history
+  after_update :record_update_history
 
   # Returns the display name for this CI, prioritizing abbreviated name.
   # Returns: String with b_name_abbr, b_name_full, or fallback "CI #id"
@@ -87,5 +93,23 @@ class HrzcmCi < ActiveRecord::Base
   def set_updater
     self.updated_by = User.current&.id if User.current
     self.updated_on = Time.current
+  end
+
+  # Creates a history entry after a new asset is saved.
+  # Called automatically after_create.
+  # Side effects: inserts a CI change history row with the action name, the current user and
+  #               the initial values (location, assigned user, status, ...).
+  def record_creation_history
+    HrzcmCiHistory.record_changes(self, saved_changes, action: HrzcmCiHistory::ACTION_CREATED)
+  end
+
+  # Creates a history entry after an asset is updated.
+  # Called automatically after_update.
+  # Side effects: inserts a CI change history row describing the updated fields with their
+  #               old and new values. Nothing is recorded if only bookkeeping columns changed.
+  def record_update_history
+    return if saved_changes.empty?
+
+    HrzcmCiHistory.record_changes(self, saved_changes, action: HrzcmCiHistory::ACTION_UPDATED)
   end
 end

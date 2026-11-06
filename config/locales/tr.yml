@@ -59,6 +59,7 @@ tr:
         b_model: "Model"
         b_tag_serial: "Etiket, Seri Numarası, Envanter Numarası"
         j_status_id: "Yaşam döngüsü durumu"
+        j_assigned_user_id: "Atanan kullanıcı"
       hrzcm_ext_sys:
         b_name_full: "Tam ad"
         b_name_abbr: "Kısaltma"
@@ -75,6 +76,10 @@ tr:
     select_ci_class: "CI sınıfı seçin"
     select_location: "Konum seçin"
     select_status: "Yaşam döngüsü durumu seçin"
+    select_assigned_user: "Kullanıcı seçin"
+
+    assets:
+      new: "Yeni varlık oluştur"
 
     locations:
       title: "Konumlar"
@@ -107,6 +112,8 @@ tr:
       created: "CI başarıyla oluşturuldu"
       updated: "CI başarıyla güncellendi"
       deleted: "CI başarıyla silindi"
+      assigned_to_user: "Atanan yapılandırma öğeleri"
+      issued_assets_tab: "Zimmetli varlıklar"
 
     cis_by_class:
       title: "Sınıfa göre CI'lar"
@@ -150,6 +157,7 @@ tr:
       b_model: "Model"
       b_tag_serial: "Etiket, Seri Numarası, Envanter Numarası"
       j_status: "Yaşam döngüsü durumu"
+      j_assigned_user: "Atanan kullanıcı"
       b_url_ci_details_ext: "Harici sistem CI detayları URL"
       j_redmine_user_id: "Redmine kullanıcı kimliği"
       j_location_default_id: "Varsayılan konum"
@@ -176,9 +184,23 @@ tr:
       at: "tarihinde"
       new_record: "Yeni kayıt (henüz kaydedilmedi)"
 
+    history:
+      title: "Değişiklik geçmişi"
+      empty: "Henüz kayıtlı değişiklik yok"
+      unknown_author: "Bilinmeyen"
+      action:
+        created: "Oluşturuldu"
+        updated: "Güncellendi"
+        issue_linked: "İş ile ilişkilendirildi"
+        issue_unlinked: "İş ile ilişkisi kaldırıldı"
+      columns:
+        date: "Tarih"
+        author: "Değişiklik yazarı"
+        action: "Eylem"
+        details: "Değişiklikler"
+
     buttons:
-      save: "Değişiklikleri kaydet"
-      save_continue: "Değişiklikleri kaydet, devam et"
+      save: "Kaydet"
       cancel: "İptal"
       create: "Yeni giriş oluştur"
       save_as_copy: "Kopya olarak kaydet"
@@ -270,6 +292,11 @@ tr:
   notice_ci_added: "CI başarıyla eklendi"
   notice_ci_removed: "CI başarıyla kaldırıldı"
   error_ci_not_found: "CI bulunamadı"
+  error_ci_load_failed: "CI'lar yüklenemedi"
+  error_ci_add_failed: "CI eklenemedi"
+  error_ci_add_request_failed: "CI eklenirken bir hata oluştu"
+  error_ci_remove_failed: "CI kaldırılamadı"
+  error_ci_remove_request_failed: "CI kaldırılırken bir hata oluştu"
   label_configuration_item: "Yapılandırma öğesi"
   label_ci_added: "eklendi: %{new_value}"
   label_ci_deleted: "silindi: %{old_value}"

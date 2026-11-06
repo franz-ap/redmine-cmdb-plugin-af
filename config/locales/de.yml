@@ -59,6 +59,7 @@ de:
         b_model: "Modell"
         b_tag_serial: "Tag, Seriennummer, Inventarnummer"
         j_status_id: "Lifecycle-Status"
+        j_assigned_user_id: "Zugewiesener Benutzer"
 
   hrz_cmdb:
     select_item: "Wählen Sie ein Element aus dem Baum aus, um Details anzuzeigen"
@@ -66,6 +67,10 @@ de:
     select_ci_class: "CI-Klasse auswählen"
     select_location: "Standort auswählen"
     select_status: "Lifecycle-Status auswählen"
+    select_assigned_user: "Benutzer auswählen"
+
+    assets:
+      new: "Neues Asset erstellen"
 
     locations:
       title: "Standorte"
@@ -98,6 +103,8 @@ de:
       created: "CI erfolgreich erstellt"
       updated: "CI erfolgreich aktualisiert"
       deleted: "CI erfolgreich gelöscht"
+      assigned_to_user: "Zugewiesene Configuration Items"
+      issued_assets_tab: "Ausgegebene Assets"
 
     cis_by_class:
       title: "CIs nach Klasse"
@@ -141,6 +148,7 @@ de:
       b_model: "Modell"
       b_tag_serial: "Tag, Seriennummer, Inventarnummer"
       j_status: "Lifecycle-Status"
+      j_assigned_user: "Zugewiesener Benutzer"
       b_url_ci_details_ext: "URL ext. System CI-Detail-Anzeige"
       j_redmine_user_id: "Redmine-User-ID"
       j_location_default_id: "Voreingestellter Ort"
@@ -167,9 +175,23 @@ de:
       at: "am/um"
       new_record: "Neuer Datensatz (noch nicht gespeichert)"
 
+    history:
+      title: "Änderungsverlauf"
+      empty: "Noch keine Änderungen erfasst"
+      unknown_author: "Unbekannt"
+      action:
+        created: "Erstellt"
+        updated: "Aktualisiert"
+        issue_linked: "Mit Ticket verknüpft"
+        issue_unlinked: "Verknüpfung mit Ticket entfernt"
+      columns:
+        date: "Datum"
+        author: "Autor der Änderung"
+        action: "Aktion"
+        details: "Änderungen"
+
     buttons:
-      save: "Änderungen speichern"
-      save_continue: "Änderungen speichern, weiter"
+      save: "Speichern"
       save_as_copy: "Als Kopie speichern"
       cancel: "Abbruch"
       create: "Daten neu eintragen"
@@ -261,6 +283,11 @@ de:
   notice_ci_added: "CI erfolgreich hinzugefügt"
   notice_ci_removed: "CI erfolgreich entfernt"
   error_ci_not_found: "CI nicht gefunden"
+  error_ci_load_failed: "CIs konnten nicht geladen werden"
+  error_ci_add_failed: "CI konnte nicht hinzugefügt werden"
+  error_ci_add_request_failed: "Beim Hinzufügen des CI ist ein Fehler aufgetreten"
+  error_ci_remove_failed: "CI konnte nicht entfernt werden"
+  error_ci_remove_request_failed: "Beim Entfernen des CI ist ein Fehler aufgetreten"
   label_ci_added: "hinzugefügt: %{new_value}"
   label_ci_deleted: "entfernt: %{old_value}"
 

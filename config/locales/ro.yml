@@ -59,6 +59,7 @@ ro:
         b_model: "Model"
         b_tag_serial: "Etichetă, Număr de serie, Număr inventar"
         j_status_id: "Stare ciclu de viață"
+        j_assigned_user_id: "Utilizator alocat"
       hrzcm_ext_sys:
         b_name_full: "Nume complet"
         b_name_abbr: "Abreviere"
@@ -75,6 +76,10 @@ ro:
     select_ci_class: "Selectați clasa CI"
     select_location: "Selectați locația"
     select_status: "Selectați starea ciclului de viață"
+    select_assigned_user: "Selectați utilizatorul"
+
+    assets:
+      new: "Creare nou asset"
 
     locations:
       title: "Locații"
@@ -107,6 +112,8 @@ ro:
       created: "CI creat cu succes"
       updated: "CI actualizat cu succes"
       deleted: "CI șters cu succes"
+      assigned_to_user: "Elemente de configurare alocate"
+      issued_assets_tab: "Active predate"
 
     cis_by_class:
       title: "CI-uri pe clase"
@@ -150,6 +157,7 @@ ro:
       b_model: "Model"
       b_tag_serial: "Etichetă, Număr de serie, Număr inventar"
       j_status: "Stare ciclu de viață"
+      j_assigned_user: "Utilizator alocat"
       b_url_ci_details_ext: "URL sistem extern pentru detalii CI"
       j_redmine_user_id: "ID utilizator Redmine"
       j_location_default_id: "Locație implicită"
@@ -176,9 +184,23 @@ ro:
       at: "la"
       new_record: "Înregistrare nouă (încă nesalvată)"
 
+    history:
+      title: "Istoricul modificărilor"
+      empty: "Nu există modificări înregistrate încă"
+      unknown_author: "Necunoscut"
+      action:
+        created: "Creat"
+        updated: "Actualizat"
+        issue_linked: "Asociat cu tichetul"
+        issue_unlinked: "Dezasociat de tichet"
+      columns:
+        date: "Data"
+        author: "Autorul modificării"
+        action: "Acțiune"
+        details: "Modificări"
+
     buttons:
-      save: "Salvați modificările"
-      save_continue: "Salvați modificările, continuați"
+      save: "Salvați"
       save_as_copy: "Salvați ca copie"
       cancel: "Anulați"
       create: "Creați intrare nouă"
@@ -270,6 +292,11 @@ ro:
   notice_ci_added: "CI adăugat cu succes"
   notice_ci_removed: "CI eliminat cu succes"
   error_ci_not_found: "CI nu a fost găsit"
+  error_ci_load_failed: "Încărcarea CI-urilor a eșuat"
+  error_ci_add_failed: "Adăugarea CI-ului a eșuat"
+  error_ci_add_request_failed: "A apărut o eroare la adăugarea CI-ului"
+  error_ci_remove_failed: "Eliminarea CI-ului a eșuat"
+  error_ci_remove_request_failed: "A apărut o eroare la eliminarea CI-ului"
   label_configuration_item: "Element de configurare"
   label_ci_added: "adăugat: %{new_value}"
   label_ci_deleted: "șters: %{old_value}"

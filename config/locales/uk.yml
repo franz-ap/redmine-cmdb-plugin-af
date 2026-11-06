@@ -59,6 +59,7 @@ uk:
         b_model: "Модель"
         b_tag_serial: "Мітка, Серійний номер, Інвентарний номер"
         j_status_id: "Статус життєвого циклу"
+        j_assigned_user_id: "Призначений користувач"
       hrzcm_ext_sys:
         b_name_full: "Повне ім'я"
         b_name_abbr: "Абревіатура"
@@ -75,6 +76,10 @@ uk:
     select_ci_class: "Виберіть клас CI"
     select_location: "Виберіть локацію"
     select_status: "Виберіть статус життєвого циклу"
+    select_assigned_user: "Виберіть користувача"
+
+    assets:
+      new: "Створити новий актив"
 
     locations:
       title: "Локації"
@@ -107,6 +112,8 @@ uk:
       created: "CI успішно створено"
       updated: "CI успішно оновлено"
       deleted: "CI успішно видалено"
+      assigned_to_user: "Призначені конфігураційні елементи"
+      issued_assets_tab: "Видані активи"
 
     cis_by_class:
       title: "CI за класами"
@@ -150,6 +157,7 @@ uk:
       b_model: "Модель"
       b_tag_serial: "Мітка, Серійний номер, Інвентарний номер"
       j_status: "Статус життєвого циклу"
+      j_assigned_user: "Призначений користувач"
       b_url_ci_details_ext: "URL зовнішньої системи для деталей CI"
       j_redmine_user_id: "ID користувача Redmine"
       j_location_default_id: "Місцезнаходження за замовчуванням"
@@ -176,9 +184,23 @@ uk:
       at: "о"
       new_record: "Новий запис (ще не збережено)"
 
+    history:
+      title: "Історія змін"
+      empty: "Ще немає записаних змін"
+      unknown_author: "Невідомо"
+      action:
+        created: "Створено"
+        updated: "Оновлено"
+        issue_linked: "Пов'язано із задачею"
+        issue_unlinked: "Відв'язано від задачі"
+      columns:
+        date: "Дата"
+        author: "Автор зміни"
+        action: "Дія"
+        details: "Зміни"
+
     buttons:
-      save: "Зберегти зміни"
-      save_continue: "Зберегти зміни, продовжити"
+      save: "Зберегти"
       cancel: "Скасувати"
       create: "Створити новий запис"
       save_as_copy: "Зберегти як копію"
@@ -270,6 +292,11 @@ uk:
   notice_ci_added: "CI успішно додано"
   notice_ci_removed: "CI успішно видалено"
   error_ci_not_found: "CI не знайдено"
+  error_ci_load_failed: "Не вдалося завантажити CI"
+  error_ci_add_failed: "Не вдалося додати CI"
+  error_ci_add_request_failed: "Під час додавання CI сталася помилка"
+  error_ci_remove_failed: "Не вдалося видалити CI"
+  error_ci_remove_request_failed: "Під час видалення CI сталася помилка"
   label_configuration_item: "Елемент конфігурації"
   label_ci_added: "додано: %{new_value}"
   label_ci_deleted: "видалено: %{old_value}"

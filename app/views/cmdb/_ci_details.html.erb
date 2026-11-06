@@ -21,128 +21,186 @@
 
   <% if can_edit %>
     <%= form_tag "/cmdb/cis/#{ci.id}", method: :put, id: 'ci-form', class: 'ci-form' do %>
-      <div class="form-group">
-        <%= label_tag :b_name_full, l('hrz_cmdb.fields.b_name_full') %>
-        <div class="field-wrapper">
-          <%= text_field_tag 'ci[b_name_full]', ci.b_name_full, class: 'form-control', maxlength: 120 %>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <%= label_tag :b_name_abbr, l('hrz_cmdb.fields.b_name_abbr') %>
-        <div class="field-wrapper">
-          <%= text_field_tag 'ci[b_name_abbr]', ci.b_name_abbr, class: 'form-control form-control-short', maxlength: 50 %>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <%= label_tag :j_ci_class_id, l('hrz_cmdb.fields.j_ci_class') %> <span class="required">*</span>
-        <div class="field-wrapper">
-          <%= select_tag 'ci[j_ci_class_id]',
-                         options_for_select(
-                           [[l('hrz_cmdb.select_ci_class'), '']] +
-                           HrzcmCiClass.ordered_by_sort_and_abbr.map { |c| ["#{c.b_name_abbr} - #{c.b_name_full}", c.id] },
-                           ci.j_ci_class_id
-                         ),
-                         class: 'form-control',
-                         id: 'ci_j_ci_class_id',
-                         required: true %>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <%= label_tag :j_location_id, l('hrz_cmdb.fields.j_location') %>
-        <div class="field-wrapper">
-          <%= select_tag 'ci[j_location_id]',
-                         options_for_select(
-                           [[l('hrz_cmdb.select_location'), '']] +
-                           HrzcmLocation.ordered_by_b_name_abbr.map { |loc| ["#{loc.b_name_abbr} - #{loc.b_name_full}", loc.id] },
-                           ci.j_location_id
-                         ),
-                         class: 'form-control',
-                         id: 'ci_j_location_id' %>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <%= label_tag :b_producer, l('hrz_cmdb.fields.b_producer') %>
-        <div class="field-wrapper">
-          <%= text_field_tag 'ci[b_producer]', ci.b_producer, class: 'form-control', maxlength: 100 %>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <%= label_tag :b_model, l('hrz_cmdb.fields.b_model') %>
-        <div class="field-wrapper">
-          <%= text_field_tag 'ci[b_model]', ci.b_model, class: 'form-control', maxlength: 100 %>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <%= label_tag :b_tag_serial, l('hrz_cmdb.fields.b_tag_serial') %>
-        <div class="field-wrapper">
-          <%= text_field_tag 'ci[b_tag_serial]', ci.b_tag_serial, class: 'form-control', maxlength: 40 %>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <%= label_tag :j_status_id, l('hrz_cmdb.fields.j_status') %>
-        <div class="field-wrapper">
-          <%= select_tag 'ci[j_status_id]',
-                         options_for_select(
-                           [[l('hrz_cmdb.select_status'), '']] +
-                           HrzcmLifecycleStatus.ordered_by_abbr.map { |s| ["#{s.b_name_abbr} - #{s.b_name_full}", s.id] },
-                           ci.j_status_id
-                         ),
-                         class: 'form-control',
-                         id: 'ci_j_status_id' %>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <%= label_tag :b_comment, l('hrz_cmdb.fields.b_comment') %>
-        <div class="field-wrapper">
-          <%= text_area_tag 'ci[b_comment]', ci.b_comment, class: 'form-control', rows: 5, maxlength: 10000 %>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <%= label_tag :b_url_doc, l('hrz_cmdb.fields.b_url_doc') %>
-        <div class="field-wrapper">
-          <div class="url-field-container">
-            <%= text_field_tag 'ci[b_url_doc]', ci.b_url_doc, class: 'form-control url-field', maxlength: 1500 %>
-            <span class="url-open-icon <%= ci.b_url_doc.blank? ? 'disabled' : '' %>"
-                  data-url="<%= ci.b_url_doc %>"
-                  title="<%= l('hrz_cmdb.buttons.open_url', default: 'Open URL') %>"></span>
+      <div class="ci-detail-layout">
+        <div class="ci-detail-main">
+          <div class="form-group">
+            <%= label_tag :b_name_full, l('hrz_cmdb.fields.b_name_full') %>
+            <div class="field-wrapper">
+              <%= text_field_tag 'ci[b_name_full]', ci.b_name_full, class: 'form-control', maxlength: 120 %>
+            </div>
           </div>
-          <span class="hint"><%= l('hrz_cmdb.hints.b_url_doc') %></span>
-        </div>
-      </div>
 
-      <fieldset class="status-info">
-        <legend><%= l('hrz_cmdb.status_info.title') %></legend>
-        <div class="status-info-content">
-          <% if ci.persisted? %>
-            <%= l('hrz_cmdb.status_info.record_id') %>: <%= ci.id %>
-            <% if ci.creator.present? %>
-              <%= l('hrz_cmdb.status_info.created_by') %>
-              <span class="user-link" title="<%= "#{ci.creator.firstname} #{ci.creator.lastname}" %>"><%= ci.creator.login %></span>
-              <%= l('hrz_cmdb.status_info.at') %> <%= format_time(ci.created_on) %><%= ci.updater.present? ? ',' : '.' %>
-            <% end %>
-            <% if ci.updater.present? %>
-              <%= l('hrz_cmdb.status_info.updated_by') %>
-              <span class="user-link" title="<%= "#{ci.updater.firstname} #{ci.updater.lastname}" %>"><%= ci.updater.login %></span>
-              <%= l('hrz_cmdb.status_info.at') %> <%= format_time(ci.updated_on) %>.
-            <% end %>
-          <% else %>
-            <%= l('hrz_cmdb.status_info.new_record') %>
-          <% end %>
+          <div class="form-group">
+            <%= label_tag :b_name_abbr, l('hrz_cmdb.fields.b_name_abbr') %>
+            <div class="field-wrapper">
+              <%= text_field_tag 'ci[b_name_abbr]', ci.b_name_abbr, class: 'form-control form-control-short', maxlength: 50 %>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <%= label_tag :j_ci_class_id, l('hrz_cmdb.fields.j_ci_class') %> <span class="required">*</span>
+            <div class="field-wrapper">
+              <%= select_tag 'ci[j_ci_class_id]',
+                             options_for_select(
+                               [[l('hrz_cmdb.select_ci_class'), '']] +
+                               HrzcmCiClass.ordered_by_sort_and_abbr.map { |c| ["#{c.b_name_abbr} - #{c.b_name_full}", c.id] },
+                               ci.j_ci_class_id
+                             ),
+                             class: 'form-control',
+                             id: 'ci_j_ci_class_id',
+                             required: true %>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <%= label_tag :j_location_id, l('hrz_cmdb.fields.j_location') %>
+            <div class="field-wrapper">
+              <%= select_tag 'ci[j_location_id]',
+                             options_for_select(
+                               [[l('hrz_cmdb.select_location'), '']] +
+                               HrzcmLocation.ordered_by_b_name_abbr.map { |loc| ["#{loc.b_name_abbr} - #{loc.b_name_full}", loc.id] },
+                               ci.j_location_id
+                             ),
+                             class: 'form-control',
+                             id: 'ci_j_location_id' %>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <%= label_tag :b_producer, l('hrz_cmdb.fields.b_producer') %>
+            <div class="field-wrapper">
+              <%= text_field_tag 'ci[b_producer]', ci.b_producer, class: 'form-control', maxlength: 100 %>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <%= label_tag :b_model, l('hrz_cmdb.fields.b_model') %>
+            <div class="field-wrapper">
+              <%= text_field_tag 'ci[b_model]', ci.b_model, class: 'form-control', maxlength: 100 %>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <%= label_tag :b_tag_serial, l('hrz_cmdb.fields.b_tag_serial') %>
+            <div class="field-wrapper">
+              <%= text_field_tag 'ci[b_tag_serial]', ci.b_tag_serial, class: 'form-control', maxlength: 40 %>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <%= label_tag :j_status_id, l('hrz_cmdb.fields.j_status') %>
+            <div class="field-wrapper">
+              <%= select_tag 'ci[j_status_id]',
+                             options_for_select(
+                               [[l('hrz_cmdb.select_status'), '']] +
+                               HrzcmLifecycleStatus.ordered_by_abbr.map { |s| ["#{s.b_name_abbr} - #{s.b_name_full}", s.id] },
+                               ci.j_status_id
+                             ),
+                             class: 'form-control',
+                             id: 'ci_j_status_id' %>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <%= label_tag :j_assigned_user_id, l('hrz_cmdb.fields.j_assigned_user') %>
+            <div class="field-wrapper">
+              <%= select_tag 'ci[j_assigned_user_id]',
+                             options_for_select(
+                               [[l('hrz_cmdb.select_assigned_user'), '']] +
+                               User.active.sorted.map { |u| ["#{u.name} (#{u.login})", u.id] },
+                               ci.j_assigned_user_id
+                             ),
+                             class: 'form-control',
+                             id: 'ci_j_assigned_user_id' %>
+              <% if ci.assigned_user.present? %>
+                <span class="hint"><%= link_to ci.assigned_user.name, user_path(ci.assigned_user), class: 'assigned-user-link' %></span>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <%= label_tag :b_comment, l('hrz_cmdb.fields.b_comment') %>
+            <div class="field-wrapper">
+              <%= text_area_tag 'ci[b_comment]', ci.b_comment, class: 'form-control', rows: 5, maxlength: 10000 %>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <%= label_tag :b_url_doc, l('hrz_cmdb.fields.b_url_doc') %>
+            <div class="field-wrapper">
+              <div class="url-field-container">
+                <%= text_field_tag 'ci[b_url_doc]', ci.b_url_doc, class: 'form-control url-field', maxlength: 1500 %>
+                <span class="url-open-icon <%= ci.b_url_doc.blank? ? 'disabled' : '' %>"
+                      data-url="<%= ci.b_url_doc %>"
+                      title="<%= l('hrz_cmdb.buttons.open_url', default: 'Open URL') %>"></span>
+              </div>
+              <span class="hint"><%= l('hrz_cmdb.hints.b_url_doc') %></span>
+            </div>
+          </div>
         </div>
-      </fieldset>
+
+        <aside class="ci-detail-sidebar">
+          <fieldset class="status-info">
+            <legend><%= l('hrz_cmdb.status_info.title') %></legend>
+            <div class="status-info-content">
+              <% if ci.persisted? %>
+                <%= l('hrz_cmdb.status_info.record_id') %>: <%= ci.id %>
+                <% if ci.creator.present? %>
+                  <%= l('hrz_cmdb.status_info.created_by') %>
+                  <span class="user-link" title="<%= "#{ci.creator.firstname} #{ci.creator.lastname}" %>"><%= ci.creator.login %></span>
+                  <%= l('hrz_cmdb.status_info.at') %> <%= format_time(ci.created_on) %><%= ci.updater.present? ? ',' : '.' %>
+                <% end %>
+                <% if ci.updater.present? %>
+                  <%= l('hrz_cmdb.status_info.updated_by') %>
+                  <span class="user-link" title="<%= "#{ci.updater.firstname} #{ci.updater.lastname}" %>"><%= ci.updater.login %></span>
+                  <%= l('hrz_cmdb.status_info.at') %> <%= format_time(ci.updated_on) %>.
+                <% end %>
+              <% else %>
+                <%= l('hrz_cmdb.status_info.new_record') %>
+              <% end %>
+            </div>
+          </fieldset>
+
+          <fieldset class="ci-history">
+            <legend><%= l('hrz_cmdb.history.title') %></legend>
+            <div class="ci-history-table-wrap">
+              <table class="list ci-history-table">
+                <thead>
+                  <tr>
+                    <th><%= l('hrz_cmdb.history.columns.date') %> / <%= l('hrz_cmdb.history.columns.author') %></th>
+                    <th><%= l('hrz_cmdb.history.columns.action') %></th>
+                    <th><%= l('hrz_cmdb.history.columns.details') %></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% history_rows = ci.history_entries.ordered_by_date.limit(20).to_a %>
+                  <%# Values that older entries did not store, reconstructed from the current values %>
+                  <% history_inferred = HrzcmCiHistory.inferred_values(ci, history_rows) %>
+                  <% if history_rows.any? %>
+                    <% history_rows.each do |entry| %>
+                      <tr>
+                        <td>
+                          <%= format_time(entry.created_on) %>
+                          <span class="ci-history-author"><%= ci_history_author(entry) %></span>
+                        </td>
+                        <td><%= ci_history_action_label(entry) %></td>
+                        <td><%= format_ci_history_details(entry, history_inferred[entry.id]) %></td>
+                      </tr>
+                    <% end %>
+                  <% else %>
+                    <tr>
+                      <td colspan="3" class="empty"><%= l('hrz_cmdb.history.empty') %></td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
 
       <div class="form-actions">
         <%= submit_tag l('hrz_cmdb.buttons.save'), class: 'button button-positive' %>
-        <%= submit_tag l('hrz_cmdb.buttons.save_continue'), class: 'button', name: 'continue' %>
         <% if ci.persisted? %>
           <%= submit_tag l('hrz_cmdb.buttons.save_as_copy'), class: 'button', name: 'save_as_copy' %>
         <% end %>

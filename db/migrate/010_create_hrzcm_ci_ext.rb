@@ -18,7 +18,8 @@
 
 class CreateHrzcmCiExt < ActiveRecord::Migration[6.1]
   def change
-    create_table :hrzcm_ci_ext, id: false do |t|
+    # Composite primary key declared here, because SQLite cannot add one via ALTER TABLE.
+    create_table :hrzcm_ci_ext, primary_key: [:j_ci_id, :j_ext_sys_id, :b_key_ext] do |t|
       t.bigint :j_ci_id, null: false
       t.bigint :j_ext_sys_id, null: false
       t.string :b_key_ext, limit: 50, null: false
@@ -26,9 +27,6 @@ class CreateHrzcmCiExt < ActiveRecord::Migration[6.1]
 
     add_foreign_key :hrzcm_ci_ext, :hrzcm_ci, column: :j_ci_id
     add_foreign_key :hrzcm_ci_ext, :hrzcm_ext_sys, column: :j_ext_sys_id
-
-    # Composite primary key
-    execute "ALTER TABLE hrzcm_ci_ext ADD PRIMARY KEY (j_ci_id, j_ext_sys_id, b_key_ext)"
 
     add_index :hrzcm_ci_ext, :j_ci_id
     add_index :hrzcm_ci_ext, :j_ext_sys_id

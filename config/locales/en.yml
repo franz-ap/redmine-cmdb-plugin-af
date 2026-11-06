@@ -59,6 +59,7 @@ en:
         b_model: "Model"
         b_tag_serial: "Tag, Serial Number, Inventory Number"
         j_status_id: "Lifecycle status"
+        j_assigned_user_id: "Assigned user"
 
   hrz_cmdb:
     select_item: "Select an item from the tree to view details"
@@ -66,6 +67,10 @@ en:
     select_ci_class: "Select CI class"
     select_location: "Select location"
     select_status: "Select lifecycle status"
+    select_assigned_user: "Select user"
+
+    assets:
+      new: "Create new asset"
 
     locations:
       title: "Locations"
@@ -98,6 +103,8 @@ en:
       created: "CI created successfully"
       updated: "CI updated successfully"
       deleted: "CI deleted successfully"
+      assigned_to_user: "Assigned configuration items"
+      issued_assets_tab: "Issued assets"
 
     cis_by_class:
       title: "CIs by Class"
@@ -141,6 +148,7 @@ en:
       b_model: "Model"
       b_tag_serial: "Tag, Serial Number, Inventory Number"
       j_status: "Lifecycle status"
+      j_assigned_user: "Assigned user"
       b_url_ci_details_ext: "URL ext. System CI Details Display"
       j_redmine_user_id: "Redmine User ID"
       j_location_default_id: "Default Location"
@@ -167,9 +175,23 @@ en:
       at: "at"
       new_record: "New record (not yet saved)"
 
+    history:
+      title: "Change history"
+      empty: "No changes recorded yet"
+      unknown_author: "Unknown"
+      action:
+        created: "Created"
+        updated: "Updated"
+        issue_linked: "Linked to issue"
+        issue_unlinked: "Unlinked from issue"
+      columns:
+        date: "Date"
+        author: "Author of change"
+        action: "Action"
+        details: "Changes"
+
     buttons:
-      save: "Save changes"
-      save_continue: "Save changes, continue"
+      save: "Save"
       save_as_copy: "Save as copy"
       cancel: "Cancel"
       create: "Create new entry"
@@ -261,6 +283,11 @@ en:
   notice_ci_added: "CI added successfully"
   notice_ci_removed: "CI removed successfully"
   error_ci_not_found: "CI not found"
+  error_ci_load_failed: "Failed to load CIs"
+  error_ci_add_failed: "Failed to add CI"
+  error_ci_add_request_failed: "An error occurred while adding the CI"
+  error_ci_remove_failed: "Failed to remove CI"
+  error_ci_remove_request_failed: "An error occurred while removing the CI"
   label_ci_added: "added: %{new_value}"
   label_ci_deleted: "deleted: %{old_value}"
 

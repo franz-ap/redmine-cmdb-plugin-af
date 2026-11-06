@@ -62,6 +62,17 @@ class CmdbControllerTest < ActionController::TestCase
     assert json.any? { |node| node['id'] == 'cis_by_class' }
   end
 
+  test "should include new asset action before new location action" do
+    @request.session[:user_id] = @user_with_edit.id
+    get :tree_data, format: :json
+    assert_response :success
+
+    json = JSON.parse(response.body)
+    ids = json.map { |node| node['id'] }
+    assert ids.index('new_asset') < ids.index('new_location')
+    assert_equal 'Create new asset', json[ids.index('new_asset')]['text']
+  end
+
   test "should get tree_data for location hierarchy" do
     @request.session[:user_id] = @user_with_view.id
     get :tree_data, params: { parent_id: 'location_hierarchy' }, format: :json
@@ -85,6 +96,38 @@ class CmdbControllerTest < ActionController::TestCase
     @request.session[:user_id] = @user_with_view.id
     get :show_ci, params: { id: 1 }, format: :html
     assert_response :success
+  end
+
+  test "ci history should link the author and the assigned users to their profiles" do
+    User.current = @admin
+    HrzcmCi.find(1).update!(j_assigned_user_id: 3)
+    User.current = nil
+
+    @request.session[:user_id] = @admin.id
+    get :show_ci, params: { id: 1 }, format: :html
+    assert_response :success
+
+    assert_select 'table.ci-history-table thead th', 3
+    assert_select 'table.ci-history-table tbody tr:first-child' do
+      assert_select 'td:nth-child(1) .ci-history-author a[href=?]', '/users/1', :text => @admin.name
+      assert_select 'td:nth-child(3) a[href=?]', '/users/3', :text => User.find(3).name
+    end
+    assert_select 'table.ci-history-table td', :text => @admin.login, :count => 0
+  end
+
+  test "ci history should show the reconstructed assigned user of an entry written before 0.9.3" do
+    ci = HrzcmCi.find(1)
+    ci.update_columns(j_assigned_user_id: 2)
+    HrzcmCiHistory.create!(j_ci_id: ci.id, b_action: 'updated', b_details: 'j_assigned_user_id',
+                           created_by: 1, created_on: Time.current)
+
+    @request.session[:user_id] = @admin.id
+    get :show_ci, params: { id: 1 }, format: :html
+    assert_response :success
+
+    assert_select 'table.ci-history-table tbody tr:first-child td:nth-child(3)', :text => /Assigned user set to John Smith/ do
+      assert_select 'a[href=?]', '/users/2'
+    end
   end
 
   test "should create ci with edit permission" do
@@ -120,6 +163,32 @@ class CmdbControllerTest < ActionController::TestCase
     end
 
     assert_response :forbidden
+  end
+
+  # Creating a CI with an assigned Redmine user must persist j_assigned_user_id.
+  # Note: no :format is passed, because Redmine ignores the test session for
+  # api_request? (params[:format] == 'json'/'xml') requests on actions listed in
+  # accept_api_auth. The plugin's own UI sends Accept: application/json without a
+  # format extension, which is what this test reproduces.
+  test "should create ci with an assigned user" do
+    @request.session[:user_id] = @admin.id
+    @request.headers['Accept'] = 'application/json'
+
+    assert_difference 'HrzcmCi.count', 1 do
+      post :create_ci, params: {
+        ci: {
+          b_name_full: 'Handed out laptop',
+          b_name_abbr: 'LT01',
+          j_ci_class_id: 2,
+          j_assigned_user_id: 2
+        }
+      }
+    end
+
+    assert_response :success
+    json = JSON.parse(response.body)
+    assert json['success']
+    assert_equal 2, HrzcmCi.find(json['id']).j_assigned_user_id
   end
 
   test "should not create ci without required ci_class_id" do
